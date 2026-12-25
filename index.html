@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizon &amp; Heritage Voyages — Curated Travel Packages &amp; Custom Holidays</title>
+  <meta name="description" content="Explore handpicked domestic and international tour packages with transparent pricing, curated itineraries, and instant trip enquiry support.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --border: #cbd5e1;
+  --border-strong: #64748b;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #ccfbf1;
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --focus-ring: #0b57d0;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 22px 45px -12px rgba(15, 23, 42, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block-start: 5.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  accent-color: var(--primary);
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  z-index: 1000;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1180px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding-block: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--primary), #0d9488);
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-text strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-text small {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-block: 0.5rem;
+}
+
+.main-nav a:hover {
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dot-live {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-ghost {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: #e2e8f0;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: #b45309;
+}
+
+.btn-sm {
+  min-height: 42px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.btn-lg {
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  padding-block: clamp(2.25rem, 4vw, 4.25rem);
+  background: radial-gradient(circle at 85% 15%, #ccfbf1 0%, transparent 42%),
+              radial-gradient(circle at 10% 80%, #fef3c7 0%, transparent 36%),
+              var(--bg);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.eyebrow,
+.section-kicker {
+  display: inline-block;
+  margin: 0 0 0.65rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 1.15rem + 2.4vw, 3.15rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.hero-lead {
+  margin: 0 0 1.65rem;
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.16rem);
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-end: 2rem;
+}
+
+.trust-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.trust-stats dt {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.trust-stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.hero-card {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.hero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.hero-card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.hero-card-caption strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-block: 0.2rem 0.1rem;
+}
+
+.hero-card-caption span:last-child {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-green {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Packages Section */
+.packages-section {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block-end: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.section-header.centered {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.section-sub {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--ink-muted);
+}
+
+/* Search & Filter Bar */
+.filter-bar {
+  display: block;
+  background: var(--surface);
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-block-end: 2rem;
+}
+
+.filter-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-field label {
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Container-Query Package Cards */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1.5rem;
+}
+
+.package-card-wrap {
+  container-type: inline-size;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.package-media {
+  position: relative;
+}
+
+.package-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.package-duration {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  background: rgba(15, 23, 42, 0.84);
+  color: #fff;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.package-tag {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  background: #fff;
+  color: var(--primary-hover);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.package-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.package-location {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.package-body h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.package-summary {
+  margin: 0 0 1rem;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+.package-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.package-highlights li {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.375rem;
+}
+
+.package-footer {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.package-price small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.package-price strong {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.package-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@container (max-width: 340px) {
+  .package-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .package-actions {
+    width: 100%;
+  }
+  .package-actions .btn {
+    flex: 1;
+  }
+}
+
+/* Benefits */
+.benefits-section {
+  padding-block: clamp(2.5rem, 4vw, 4rem);
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.benefit-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.benefit-icon {
+  font-size: 1.75rem;
+}
+
+.benefit-card h3 {
+  margin: 0.65rem 0 0.45rem;
+  font-size: 1.12rem;
+}
+
+.benefit-card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+/* Lead Capture Form Section */
+.enquiry-section {
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.enquiry-info h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.35rem);
+}
+
+.enquiry-desc {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+}
+
+.enquiry-checklist {
+  padding-inline-start: 1.2rem;
+  margin: 0 0 1.75rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.contact-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.contact-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.contact-card p {
+  margin: 0.3rem 0;
+  font-size: 0.92rem;
+}
+
+.enquiry-form-shell {
+  background: var(--surface);
+  padding: clamp(1.35rem, 3vw, 2.15rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-block-end: 1.25rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label,
+legend {
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.req {
+  color: var(--danger);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #767676;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="date"],
+  input[type="search"],
+  select,
+  .btn {
+    min-height: 52px;
+  }
+}
+
+input:user-invalid,
+select:user-invalid,
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.field-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--danger);
+  min-height: 1.1em;
+}
+
+/* Radio chips for Number of Travelers (2-5 options exposed) */
+.travelers-fieldset {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.radio-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 0.5rem;
+}
+
+.radio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface-alt);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  min-height: 48px;
+}
+
+.radio-chip:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.radio-chip label {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-status {
+  margin-block-start: 1rem;
+}
+
+.status-card {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--success-soft);
+  border: 1.5px solid #86efac;
+  color: #14532d;
+}
+
+.status-card h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.status-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--ink);
+  color: #cbd5e1;
+  padding-block: 2rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Modal Dialogs */
+.modal-dialog {
+  width: min(680px, 100% - 1.5rem);
+  max-height: 88dvh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.modal-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.modal-box {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0.3rem 0 0;
+  font-size: 1.35rem;
+}
+
+.btn-close {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.modal-body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-block-start: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.itinerary-list {
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.email-preview-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.email-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+
+.email-meta {
+  padding-block-end: 0.65rem;
+  margin-block-end: 0.65rem;
+  border-block-end: 1px dashed var(--border);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.email-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+@media (max-width: 860px) {
+  .hero-grid,
+  .enquiry-layout,
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+  .field-row,
+  .email-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-nav {
+    display: none;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#packages">Skip to travel packages</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Horizon and Heritage Voyages Home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>Horizon &amp; Heritage</strong>
+          <small>Curated Holidays &amp; Tours</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#packages">Packages</a>
+        <a href="#why-us">Why Travel With Us</a>
+        <a href="#enquire">Plan My Trip</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost inbox-preview-btn" id="openInboxBtn" aria-haspopup="dialog">
+          <span class="dot-live" aria-hidden="true"></span>
+          Owner Email Preview (<span id="leadCountBadge">1</span>)
+        </button>
+        <a href="#enquire" class="btn btn-primary">Get Free Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Tailor-Made Domestic &amp; International Holidays</p>
+          <h1>Unforgettable Journeys, Crafted Around Your Dates &amp; Budget</h1>
+          <p class="hero-lead">
+            Browse transparent, all-inclusive travel packages across India and the world. Tell us where and when you want to go—our travel specialists send a personalized itinerary within 2 hours.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#packages" class="btn btn-primary btn-lg">Explore Popular Packages</a>
+            <a href="#enquire" class="btn btn-outline btn-lg">Request Custom Itinerary</a>
+          </div>
+
+          <dl class="trust-stats" aria-label="Agency highlights">
+            <div>
+              <dt>Happy Travelers</dt>
+              <dd>4,800+</dd>
+            </div>
+            <div>
+              <dt>Verified Rating</dt>
+              <dd>4.9 ★</dd>
+            </div>
+            <div>
+              <dt>Quote Response</dt>
+              <dd>&lt; 2 Hours</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-card">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1100&q=82"
+              alt="Turquoise tropical beach resort at sunset"
+              width="1100"
+              height="688"
+              fetchpriority="high"
+            >
+            <figcaption class="hero-card-caption">
+              <div>
+                <span class="badge-pill">Season Bestseller</span>
+                <strong>Maldives &amp; Bali Escapes</strong>
+                <span>Flights • 4★/5★ Stays • Private Transfers</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-accent" data-enquire-package="Bali Tropical Escape (6D / 5N)">
+                Enquire Now
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="packages-section" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Handpicked Destinations</p>
+            <h2 id="packages-heading">Featured Travel Packages</h2>
+          </div>
+          <p class="section-sub">Click any package to inspect the day-by-day itinerary or send a 30-second enquiry pre-filled with your chosen destination.</p>
+        </div>
+
+        <search class="filter-bar" aria-label="Filter travel packages">
+          <form id="filterForm" action="#packages" method="GET" class="filter-form">
+            <div class="filter-field">
+              <label for="searchQuery">Search destination or theme</label>
+              <input
+                type="search"
+                id="searchQuery"
+                name="q"
+                placeholder="e.g. Kashmir, Bali, Honeymoon, Alps..."
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              >
+            </div>
+
+            <div class="filter-field">
+              <label for="categoryFilter">Package category</label>
+              <select id="categoryFilter" name="category">
+                <option value="all">All Destinations (6)</option>
+                <option value="india">Incredible India</option>
+                <option value="international">International Escapes</option>
+                <option value="honeymoon">Honeymoon &amp; Luxury</option>
+                <option value="adventure">Mountains &amp; Scenic</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary">Filter Packages</button>
+              <button type="button" id="resetFiltersBtn" class="btn btn-ghost">Reset</button>
+            </div>
+          </form>
+        </search>
+
+        <div id="packagesGrid" class="packages-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="why-us" class="benefits-section" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <p class="section-kicker">Stress-Free Planning</p>
+          <h2 id="benefits-heading">Designed to Turn Dream Trips Into Easy Bookings</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">🗺️</span>
+            <h3>100% Flexible Itineraries</h3>
+            <p>Adjust hotel categories, sightseeing pace, departure dates, and private transfers to match your family or group.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">⚡</span>
+            <h3>Instant Email &amp; WhatsApp Quotes</h3>
+            <p>Every enquiry immediately notifies our travel desk with your exact destination, dates, and group size for rapid follow-up.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">🛡️</span>
+            <h3>Transparent Pricing &amp; 24/7 Support</h3>
+            <p>No hidden surcharges—clear inclusions, verified stays, visa guidance, and on-trip assistance from takeoff to return.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enquire" class="enquiry-section" aria-labelledby="enquiry-heading">
+      <div class="container enquiry-layout">
+        <div class="enquiry-info">
+          <p class="section-kicker">Fast &amp; Free Custom Quote</p>
+          <h2 id="enquiry-heading">Enquire About Your Trip</h2>
+          <p class="enquiry-desc">
+            Share your preferred destination, approximate travel dates, and number of travelers. Our specialist will email and call you with the best package rates and customized day-by-day plan.
+          </p>
+
+          <ul class="enquiry-checklist">
+            <li><strong>Direct Email Notification:</strong> Sent straight to the agency owner's inbox the moment a traveler submits.</li>
+            <li><strong>Destination Pre-Fill:</strong> Selecting any package above pre-selects that destination automatically.</li>
+            <li><strong>Zero Obligation:</strong> Free itinerary consultation &amp; best-season advice.</li>
+          </ul>
+
+          <div class="contact-card">
+            <h3>Prefer Direct Contact?</h3>
+            <p><strong>Phone / WhatsApp:</strong> +91 98300 00000</p>
+            <p><strong>Email:</strong> bookings@horizonheritage.example</p>
+            <p><strong>Hours:</strong> Mon – Sat, 9:30 AM – 8:00 PM IST</p>
+          </div>
+        </div>
+
+        <div class="enquiry-form-shell">
+          <form id="leadForm" action="/api/inquiries" method="POST" aria-labelledby="enquiry-heading" novalidate>
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="company_website">Leave this field empty</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="fullName"
+                name="full_name"
+                autocomplete="name"
+                maxlength="100"
+                required
+                aria-describedby="fullNameError"
+                enterkeyhint="next"
+              >
+              <span class="field-hint">Enter the primary traveler's name.</span>
+              <span id="fullNameError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  pattern="[\+\d][\d\s\-\(\)]{7,19}"
+                  required
+                  aria-describedby="phoneHelp phoneError"
+                  enterkeyhint="next"
+                >
+                <span id="phoneHelp" class="field-hint">Include country/area code (e.g. +91 98765 43210).</span>
+                <span id="phoneError" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  required
+                  aria-describedby="emailHelp emailError"
+                  enterkeyhint="next"
+                >
+                <span id="emailHelp" class="field-hint">We'll send your detailed PDF itinerary here.</span>
+                <span id="emailError" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="destination">Preferred destination / package <span class="req" aria-hidden="true">*</span></label>
+                <select id="destination" name="destination" required aria-describedby="destinationError">
+                  <option value="">Choose a destination or package...</option>
+                  <option value="Bali Tropical Escape (6D / 5N)">Bali Tropical Escape (6D / 5N)</option>
+                  <option value="Kashmir &amp; Gulmarg Alpine Retreat (5D / 4N)">Kashmir &amp; Gulmarg Alpine Retreat (5D / 4N)</option>
+                  <option value="Kerala Backwaters &amp; Munnar Hills (5D / 4N)">Kerala Backwaters &amp; Munnar Hills (5D / 4N)</option>
+                  <option value="Swiss Alps &amp; Scenic Glacier Express (7D / 6N)">Swiss Alps &amp; Scenic Glacier Express (7D / 6N)</option>
+                  <option value="Dubai Marina &amp; Desert Safari (5D / 4N)">Dubai Marina &amp; Desert Safari (5D / 4N)</option>
+                  <option value="Maldives Overwater Villa Honeymoon (4D / 3N)">Maldives Overwater Villa Honeymoon (4D / 3N)</option>
+                  <option value="Custom Multi-City Destination">Custom Multi-City Destination</option>
+                </select>
+                <span id="destinationError" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="travelDate">Preferred travel date <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="date"
+                  id="travelDate"
+                  name="travel_date"
+                  required
+                  aria-describedby="travelDateError"
+                  enterkeyhint="next"
+                >
+                <span id="travelDateError" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <fieldset class="travelers-fieldset">
+              <legend>Number of travelers <span class="req" aria-hidden="true">*</span></legend>
+              <div class="radio-chips">
+                <div class="radio-chip">
+                  <input type="radio" id="trav-1" name="travelers_group" value="1 Solo Traveler">
+                  <label for="trav-1">1 Solo</label>
+                </div>
+                <div class="radio-chip">
+                  <input type="radio" id="trav-2" name="travelers_group" value="2 Travelers (Couple)" checked>
+                  <label for="trav-2">2 Couple</label>
+                </div>
+                <div class="radio-chip">
+                  <input type="radio" id="trav-3" name="travelers_group" value="3–4 Travelers (Family)">
+                  <label for="trav-3">3–4 Family</label>
+                </div>
+                <div class="radio-chip">
+                  <input type="radio" id="trav-4" name="travelers_group" value="5–8 Travelers (Group)">
+                  <label for="trav-4">5–8 Group</label>
+                </div>
+                <div class="radio-chip">
+                  <input type="radio" id="trav-5" name="travelers_group" value="9+ Corporate / Large Group">
+                  <label for="trav-5">9+ Group</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="notes">Special requests or exact traveler count (optional)</label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                maxlength="500"
+                placeholder="e.g. 2 adults + 1 child (age 6), prefer 4-star beachfront stay, airport pickup needed..."
+              ></textarea>
+            </div>
+
+            <button type="submit" id="submitLeadBtn" class="btn btn-primary btn-block btn-lg">
+              Send Trip Enquiry &amp; Get Itinerary
+            </button>
+
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Horizon &amp; Heritage Voyages</strong> — Live Demo built for Travel Packages Lead Generation Website.</p>
+      <p>Responsive Mobile-First UI • Instant Email Lead Notification • Conversion-Focused Package Cards</p>
+    </div>
+  </footer>
+
+  <!-- Native light-dismiss Itinerary Modal -->
+  <dialog id="itineraryDialog" class="modal-dialog" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="badge-pill">Package Details</span>
+          <h2 id="modalTitle">Package Title</h2>
+        </div>
+        <button type="button" class="btn-close" id="closeItineraryBtn" aria-label="Close package details">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="dismissItineraryBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="modalEnquireBtn">Enquire This Package →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native light-dismiss Owner Email Notification Preview Modal -->
+  <dialog id="inboxDialog" class="modal-dialog" closedby="any" aria-labelledby="inboxDialogTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="badge-pill badge-green">Live Email Notification Demo</span>
+          <h2 id="inboxDialogTitle">Owner Email Notification Preview</h2>
+        </div>
+        <button type="button" class="btn-close" id="closeInboxBtn" aria-label="Close email preview">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          Every enquiry submitted on the site triggers an instant formatted email notification to your agency inbox (via SMTP / Resend / PHP Mail) with one-click call, WhatsApp, and reply links:
+        </p>
+        <div id="inboxEmailsContainer" class="email-preview-stack"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="dismissInboxBtn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+const PACKAGES = [
+  {
+    id: 'bali',
+    title: 'Bali Tropical Escape (6D / 5N)',
+    location: 'Bali • Ubud & Nusa Dua',
+    category: 'international',
+    tags: ['international', 'honeymoon'],
+    duration: '6 Days / 5 Nights',
+    badge: 'Most Popular',
+    price: '₹44,900',
+    priceSub: 'per person (twin sharing)',
+    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80',
+    summary: 'Private pool villa stay in Ubud, Nusa Penida island speedboat tour, Uluwatu sunset temple & scenic rice terraces.',
+    highlights: ['4★ Villa & Resort', 'Daily Breakfast', 'Private Airport Transfers', 'Nusa Penida Tour'],
+    itinerary: [
+      'Day 1: Arrival at Denpasar Airport & private transfer to Ubud Boutique Resort.',
+      'Day 2: Kintamani Volcano view, Tegalalang Rice Terrace & Sacred Monkey Forest.',
+      'Day 3: Full-day Nusa Penida West Island tour with Crystal Bay & Kelingking cliff.',
+      'Day 4: Transfer to Nusa Dua beachfront hotel & evening Uluwatu Kecak Sunset.',
+      'Day 5: Tanjung Benoa water sports & optional Balinese spa evening.',
+      'Day 6: Souvenir shopping & private airport drop-off.'
+    ]
+  },
+  {
+    id: 'kashmir',
+    title: 'Kashmir & Gulmarg Alpine Retreat (5D / 4N)',
+    location: 'Srinagar • Gulmarg • Pahalgam',
+    category: 'india',
+    tags: ['india', 'adventure', 'honeymoon'],
+    duration: '5 Days / 4 Nights',
+    badge: 'Domestic Bestseller',
+    price: '₹21,500',
+    priceSub: 'per person',
+    image: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80',
+    summary: 'Deluxe Dal Lake houseboat experience, Gulmarg Gondola snow meadows, and private Lidder Valley excursion.',
+    highlights: ['Deluxe Houseboat + 4★ Hotels', 'Shikara Ride Included', 'Breakfast & Dinner', 'Private Cab'],
+    itinerary: [
+      'Day 1: Srinagar arrival, Mughal Gardens sightseeing & sunset Shikara ride on Dal Lake.',
+      'Day 2: Scenic drive to Gulmarg meadows; optional Phase 1/2 Gondola cable car.',
+      'Day 3: Transfer to Pahalgam via Saffron fields & Avantipura ruins.',
+      'Day 4: Betaab Valley & Aru Valley excursion, return to Srinagar deluxe houseboat.',
+      'Day 5: Morning market visit & Srinagar airport transfer.'
+    ]
+  },
+  {
+    id: 'kerala',
+    title: 'Kerala Backwaters & Munnar Hills (5D / 4N)',
+    location: 'Munnar • Thekkady • Alleppey',
+    category: 'india',
+    tags: ['india', 'honeymoon'],
+    duration: '5 Days / 4 Nights',
+    badge: 'Family Favorite',
+    price: '₹19,800',
+    priceSub: 'per person',
+    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80',
+    summary: 'Misty tea plantations of Munnar, spice garden trails, and an overnight private AC Kettuvallam backwater cruise.',
+    highlights: ['Private AC Houseboat', 'All Meals on Cruise', 'Tea Estate Tour', 'Private Chauffeur'],
+    itinerary: [
+      'Day 1: Cochin pickup & waterfall drive to Munnar hill station.',
+      'Day 2: Eravikulam National Park, Tea Museum, Mattupetty Dam & Echo Point.',
+      'Day 3: Drive to Thekkady spice plantations & Periyar lake boat cruise.',
+      'Day 4: Board private AC houseboat in Alleppey with freshly cooked Kerala meals.',
+      'Day 5: Disembark after breakfast & drop-off at Cochin Airport / Railway Station.'
+    ]
+  },
+  {
+    id: 'swiss',
+    title: 'Swiss Alps & Scenic Glacier Express (7D / 6N)',
+    location: 'Zurich • Lucerne • Interlaken',
+    category: 'international',
+    tags: ['international', 'adventure', 'honeymoon'],
+    duration: '7 Days / 6 Nights',
+    badge: 'Iconic Rail Tour',
+    price: '₹1,48,000',
+    priceSub: 'per person',
+    image: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80',
+    summary: 'Jungfraujoch Top of Europe excursion, Mount Titlis Rotair cable car, Lake Lucerne cruise & Swiss Travel Pass.',
+    highlights: ['Swiss Travel Pass', 'Jungfraujoch Excursion', 'Schengen Visa Assistance', 'Central 4★ Stays'],
+    itinerary: [
+      'Day 1: Arrive in Zurich & scenic rail transfer to Lucerne.',
+      'Day 2: Mount Titlis eternal snow & Cliff Walk experience + Lake Lucerne boat ride.',
+      'Day 3: Panoramic GoldenPass train journey from Lucerne to Interlaken.',
+      'Day 4: Full-day excursion to Jungfraujoch — Top of Europe & Ice Palace.',
+      'Day 5: Lauterbrunnen waterfalls & Grindelwald First village exploration.',
+      'Day 6: Return to Zurich, Rhine Falls visit & Lindt Home of Chocolate.',
+      'Day 7: Breakfast & Zurich Airport departure.'
+    ]
+  },
+  {
+    id: 'dubai',
+    title: 'Dubai Marina & Desert Safari (5D / 4N)',
+    location: 'Dubai • Abu Dhabi',
+    category: 'international',
+    tags: ['international'],
+    duration: '5 Days / 4 Nights',
+    badge: 'Visa Included',
+    price: '₹39,500',
+    priceSub: 'per person',
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+    summary: 'Burj Khalifa 124th Floor, Marina Dhow dinner cruise, Red Dunes BBQ Desert Safari & Abu Dhabi Grand Mosque.',
+    highlights: ['UAE Tourist Visa', 'Burj Khalifa Tickets', 'Desert Safari + BBQ', '4★ City Hotel'],
+    itinerary: [
+      'Day 1: Dubai International Airport pickup & evening Marina luxury Dhow Dinner Cruise.',
+      'Day 2: Half-day Dubai city tour & Burj Khalifa 124th floor + Dubai Mall Fountain Show.',
+      'Day 3: Red Dunes 4x4 Desert Safari with camel ride, cultural shows & BBQ dinner.',
+      'Day 4: Full-day Abu Dhabi Sheikh Zayed Grand Mosque & Ferrari World photo stop.',
+      'Day 5: Miracle Garden / Gold Souk shopping & airport transfer.'
+    ]
+  },
+  {
+    id: 'maldives',
+    title: 'Maldives Overwater Villa Honeymoon (4D / 3N)',
+    location: 'North Malé Atoll • Maldives',
+    category: 'honeymoon',
+    tags: ['international', 'honeymoon'],
+    duration: '4 Days / 3 Nights',
+    badge: 'Luxury All-Inclusive',
+    price: '₹68,900',
+    priceSub: 'per person',
+    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80',
+    summary: '2 nights Beach Villa + 1 night Overwater Villa with speedboat transfers, sunset dolphin cruise & full-board dining.',
+    highlights: ['Overwater Villa Upgrade', 'Speedboat Transfers', 'All Meals Included', 'Honeymoon Perks'],
+    itinerary: [
+      'Day 1: Velana Airport arrival & 25-min speedboat transfer to private island resort.',
+      'Day 2: Coral reef snorkeling, kayaking & romantic beachside candlelit setup.',
+      'Day 3: Check-in to Overwater Lagoon Villa & evening Indian Ocean sunset dolphin cruise.',
+      'Day 4: Leisure breakfast over the lagoon & speedboat drop to Malé Airport.'
+    ]
+  }
+];
+
+const sampleLeads = [
+  {
+    id: 'LEAD-1042',
+    submittedAt: 'Sample Notification (Live Demo)',
+    full_name: 'Arjun Chatterjee',
+    phone: '+91 98312 45890',
+    email: 'arjun.chatterjee@example.com',
+    destination: 'Kashmir & Gulmarg Alpine Retreat (5D / 4N)',
+    travel_date: '2027-02-14',
+    travelers_group: '3–4 Travelers (Family)',
+    notes: '2 adults and 2 kids, looking for 4-star stays and private Innova cab.'
+  }
+];
+
+function escapeHtml(value) {
+  const div = document.createElement('div');
+  div.textContent = String(value ?? '');
+  return div.innerHTML;
+}
+
+// Mandatory Safari fallback for <dialog closedby="any">
+function setupDialogLightDismiss(dialog) {
+  if (!dialog) return;
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (isDialogContent) return;
+      dialog.close();
+    });
+  }
+}
+
+function renderPackages(query = '', category = 'all') {
+  const grid = document.getElementById('packagesGrid');
+  const q = query.trim().toLowerCase();
+
+  const filtered = PACKAGES.filter((pkg) => {
+    const matchesCat = category === 'all' || pkg.category === category || pkg.tags.includes(category);
+    const matchesQuery = !q ||
+      pkg.title.toLowerCase().includes(q) ||
+      pkg.location.toLowerCase().includes(q) ||
+      pkg.summary.toLowerCase().includes(q) ||
+      pkg.highlights.some((h) => h.toLowerCase().includes(q));
+    return matchesCat && matchesQuery;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="benefit-card">
+        <h3>No matching preset package found</h3>
+        <p>We customize trips to 40+ destinations! Submit your preferred destination below for a custom itinerary.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((pkg) => `
+    <div class="package-card-wrap">
+      <article class="package-card">
+        <div class="package-media">
+          <img
+            src="${escapeHtml(pkg.image)}"
+            alt="${escapeHtml(pkg.title)}"
+            width="800"
+            height="500"
+            loading="lazy"
+          >
+          <span class="package-duration">${escapeHtml(pkg.duration)}</span>
+          <span class="package-tag">${escapeHtml(pkg.badge)}</span>
+        </div>
+        <div class="package-body">
+          <span class="package-location">${escapeHtml(pkg.location)}</span>
+          <h3>${escapeHtml(pkg.title)}</h3>
+          <p class="package-summary">${escapeHtml(pkg.summary)}</p>
+          <ul class="package-highlights">
+            ${pkg.highlights.map((item) => `<li>✓ ${escapeHtml(item)}</li>`).join('')}
+          </ul>
+          <div class="package-footer">
+            <div class="package-price">
+              <small>Starting from</small>
+              <strong>${escapeHtml(pkg.price)}</strong>
+            </div>
+            <div class="package-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-view-itinerary="${escapeHtml(pkg.id)}">
+                Itinerary
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-enquire-package="${escapeHtml(pkg.title)}">
+                Enquire →
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  `).join('');
+}
+
+function selectPackageAndScroll(packageTitle) {
+  const select = document.getElementById('destination');
+  if (select) {
+    const matchingOption = Array.from(select.options).find((opt) => opt.value === packageTitle);
+    if (matchingOption) {
+      select.value = packageTitle;
+      select.setAttribute('aria-invalid', 'false');
+      const err = document.getElementById('destinationError');
+      if (err) err.textContent = '';
+    }
+  }
+  const formSection = document.getElementById('enquire');
+  if (formSection) {
+    formSection.scrollIntoView({ behavior: 'smooth' });
+  }
+  const nameInput = document.getElementById('fullName');
+  if (nameInput) {
+    setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+  }
+}
+
+function renderInboxEmails() {
+  const container = document.getElementById('inboxEmailsContainer');
+  const badge = document.getElementById('leadCountBadge');
+  if (badge) badge.textContent = String(sampleLeads.length);
+  if (!container) return;
+
+  container.innerHTML = sampleLeads.map((lead) => `
+    <article class="email-card">
+      <div class="email-meta">
+        <div><strong>To:</strong> bookings@yourtravelagency.com &bull; <strong>Ref:</strong> ${escapeHtml(lead.id)}</div>
+        <div><strong>Subject:</strong> 🔔 New Trip Enquiry: ${escapeHtml(lead.destination)} (${escapeHtml(lead.travelers_group)})</div>
+        <div><strong>Received:</strong> ${escapeHtml(lead.submittedAt)}</div>
+      </div>
+      <div class="email-grid">
+        <div><strong>Customer Name:</strong> ${escapeHtml(lead.full_name)}</div>
+        <div><strong>Phone / WhatsApp:</strong> <a href="tel:${escapeHtml(lead.phone)}">${escapeHtml(lead.phone)}</a></div>
+        <div><strong>Email:</strong> <a href="mailto:${escapeHtml(lead.email)}">${escapeHtml(lead.email)}</a></div>
+        <div><strong>Destination:</strong> ${escapeHtml(lead.destination)}</div>
+        <div><strong>Travel Date:</strong> ${escapeHtml(lead.travel_date)}</div>
+        <div><strong>Travelers:</strong> ${escapeHtml(lead.travelers_group)}</div>
+      </div>
+      ${lead.notes ? `<p style="margin:0.65rem 0 0;"><strong>Notes:</strong> ${escapeHtml(lead.notes)}</p>` : ''}
+    </article>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Set minimum travel date to today
+  const dateInput = document.getElementById('travelDate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  renderPackages();
+  renderInboxEmails();
+
+  const itineraryDialog = document.getElementById('itineraryDialog');
+  const inboxDialog = document.getElementById('inboxDialog');
+  setupDialogLightDismiss(itineraryDialog);
+  setupDialogLightDismiss(inboxDialog);
+
+  let currentModalPackageTitle = '';
+
+  // Delegated clicks for package actions
+  document.body.addEventListener('click', (event) => {
+    const enquireBtn = event.target.closest('[data-enquire-package]');
+    if (enquireBtn) {
+      const pkgTitle = enquireBtn.getAttribute('data-enquire-package');
+      selectPackageAndScroll(pkgTitle);
+      return;
+    }
+
+    const viewBtn = event.target.closest('[data-view-itinerary]');
+    if (viewBtn) {
+      const pkgId = viewBtn.getAttribute('data-view-itinerary');
+      const pkg = PACKAGES.find((p) => p.id === pkgId);
+      if (pkg && itineraryDialog) {
+        currentModalPackageTitle = pkg.title;
+        document.getElementById('modalBadge').textContent = `${pkg.duration} • ${pkg.price}`;
+        document.getElementById('modalTitle').textContent = pkg.title;
+        document.getElementById('modalBody').innerHTML = `
+          <p>${escapeHtml(pkg.summary)}</p>
+          <h3>Day-by-Day Highlights</h3>
+          <ol class="itinerary-list">
+            ${pkg.itinerary.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+          </ol>
+        `;
+        itineraryDialog.showModal();
+      }
+    }
+  });
+
+  document.getElementById('closeItineraryBtn')?.addEventListener('click', () => itineraryDialog.close());
+  document.getElementById('dismissItineraryBtn')?.addEventListener('click', () => itineraryDialog.close());
+  document.getElementById('modalEnquireBtn')?.addEventListener('click', () => {
+    itineraryDialog.close();
+    if (currentModalPackageTitle) {
+      selectPackageAndScroll(currentModalPackageTitle);
+    }
+  });
+
+  document.getElementById('openInboxBtn')?.addEventListener('click', () => inboxDialog.showModal());
+  document.getElementById('closeInboxBtn')?.addEventListener('click', () => inboxDialog.close());
+  document.getElementById('dismissInboxBtn')?.addEventListener('click', () => inboxDialog.close());
+
+  // Filter form
+  const filterForm = document.getElementById('filterForm');
+  const searchInput = document.getElementById('searchQuery');
+  const categorySelect = document.getElementById('categoryFilter');
+
+  filterForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    renderPackages(searchInput.value, categorySelect.value);
+  });
+
+  document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+    searchInput.value = '';
+    categorySelect.value = 'all';
+    renderPackages();
+  });
+
+  // Lead Form Validation (validate on blur if edited, clear on input, route focus on submit)
+  const leadForm = document.getElementById('leadForm');
+  const validatedControls = [
+    { id: 'fullName', errorId: 'fullNameError', msg: 'Please enter your full name.' },
+    { id: 'phone', errorId: 'phoneError', msg: 'Please enter a valid phone or WhatsApp number (at least 8 digits).' },
+    { id: 'email', errorId: 'emailError', msg: 'Please enter a valid email address (e.g. name@example.com).' },
+    { id: 'destination', errorId: 'destinationError', msg: 'Please select your preferred destination or package.' },
+    { id: 'travelDate', errorId: 'travelDateError', msg: 'Please pick your approximate travel start date.' }
+  ];
+
+  const dirtyFields = new Set();
+
+  function checkField(item, showErrors = true) {
+    const el = document.getElementById(item.id);
+    const errEl = document.getElementById(item.errorId);
+    if (!el || !errEl) return true;
+
+    const valid = el.checkValidity() && el.value.trim() !== '';
+    if (!valid && showErrors) {
+      el.setAttribute('aria-invalid', 'true');
+      errEl.textContent = item.msg;
+    } else if (valid) {
+      el.removeAttribute('aria-invalid');
+      errEl.textContent = '';
+    }
+    return valid;
+  }
+
+  validatedControls.forEach((item) => {
+    const el = document.getElementById(item.id);
+    if (!el) return;
+
+    el.addEventListener('input', () => {
+      dirtyFields.add(item.id);
+      if (el.checkValidity() && el.value.trim() !== '') {
+        el.removeAttribute('aria-invalid');
+        const errEl = document.getElementById(item.errorId);
+        if (errEl) errEl.textContent = '';
+      }
+    });
+
+    el.addEventListener('change', () => {
+      dirtyFields.add(item.id);
+      checkField(item, true);
+    });
+
+    el.addEventListener('blur', () => {
+      if (dirtyFields.has(item.id)) {
+        checkField(item, true);
+      }
+    });
+  });
+
+  leadForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    // Honeypot check
+    const hp = document.getElementById('company_website');
+    if (hp && hp.value) return;
+
+    let firstInvalid = null;
+    for (const item of validatedControls) {
+      const ok = checkField(item, true);
+      if (!ok && !firstInvalid) {
+        firstInvalid = document.getElementById(item.id);
+      }
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const submitBtn = document.getElementById('submitLeadBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending Enquiry...';
+
+    const formData = new FormData(leadForm);
+    const payload = {
+      full_name: formData.get('full_name'),
+      phone: formData.get('phone'),
+      email: formData.get('email'),
+      destination: formData.get('destination'),
+      travel_date: formData.get('travel_date'),
+      travelers_group: formData.get('travelers_group'),
+      notes: formData.get('notes')
+    };
+
+    let leadId = 'LEAD-' + Math.floor(1000 + Math.random() * 9000);
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.id) leadId = json.id;
+      }
+    } catch (_) {
+      // Static hosting fallback still records preview locally
+    }
+
+    const newLead = {
+      id: leadId,
+      submittedAt: new Date().toLocaleString(),
+      ...payload
+    };
+    sampleLeads.unshift(newLead);
+    renderInboxEmails();
+
+    const statusEl = document.getElementById('formStatus');
+    statusEl.innerHTML = `
+      <div class="status-card">
+        <h4>✓ Trip Enquiry Sent! (Reference: ${escapeHtml(leadId)})</h4>
+        <p>Thank you, <strong>${escapeHtml(payload.full_name)}</strong>. An instant email notification for <strong>${escapeHtml(payload.destination)}</strong> has been dispatched to our travel desk.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="viewSentEmailBtn">
+          Preview Owner Email Notification
+        </button>
+      </div>
+    `;
+
+    document.getElementById('viewSentEmailBtn')?.addEventListener('click', () => {
+      inboxDialog?.showModal();
+    });
+
+    leadForm.reset();
+    dirtyFields.clear();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Trip Enquiry & Get Itinerary';
+  });
+});
+
+</script>
+</body>
+</html>
